@@ -4,10 +4,11 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>RAWDAH NATURALS — Pure Nature, Trusted Care, Healthy Skin</title>
-<meta name="description" content="RAWDAH NATURALS offers premium herbal and natural skincare products including Saffron Night Cream and Moroccan Blue Nila Soap. Formulated by doctors for healthier, glowing skin."/>
+<meta name="description" content="RAWDAH NATURALS offers premium herbal and natural skincare products including Saffron Night Cream, Moroccan De Tan Soap and Moroccan De-Tan Face Wash. Formulated by doctors for healthier, glowing skin."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/jpg" href="images/logo.jpg"/>
 <link rel="stylesheet" href="styles.css"/>
 <style>
 /* ---- HERO ---- */
@@ -54,7 +55,8 @@
 .trust-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .trust-pill{display:inline-flex;align-items:center;gap:6px;background:#d4eddf;border:1px solid rgba(26,122,74,.2);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;color:#0d4a2e}
 /* ---- PRODUCTS ---- */
-.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+@media(max-width:1100px){.products-grid{grid-template-columns:1fr 1fr}}
 /* ---- WHY CHOOSE US ---- */
 .why-section{background:linear-gradient(135deg,#0d4a2e 0%,#1a7a4a 100%);position:relative;overflow:hidden}
 .why-section .section-label{background:rgba(255,255,255,.12);color:#f0e0a0;border:1px solid rgba(255,255,255,.2)}
@@ -106,7 +108,7 @@
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">
-      <div class="nav-logo-icon">🌿</div>
+      <img class="nav-logo-icon" src="images/logo.jpg" alt="RAWDAH NATURALS logo"/>
       <div class="nav-logo-text">
         <span class="nav-logo-name">RAWDAH NATURALS</span>
         <span class="nav-logo-tagline">Pure Nature • Trusted Care</span>
@@ -131,7 +133,7 @@
   <a href="about.html">About Us</a>
   <a href="products.html">Products</a>
   <a href="contact.html">Contact</a>
-  <a href="contact.html" style="color:var(--color-primary);font-weight:700">📞 9356558115</a>
+  <a href="contact.html" style="color:var(--color-primary);font-weight:700">📞 9356658115</a>
 </div>
 
 <!-- HERO -->
@@ -162,7 +164,7 @@
           <small>Doctor Formulated</small>
         </div>
         <div class="hero-card-main">
-          <img src="images/saffron-night-cream.png" alt="Saffron Night Cream by RAWDAH NATURALS"/>
+          <img src="images/saffron-night-cream.jpg" alt="Saffron Night Cream by RAWDAH NATURALS"/>
           <div class="hero-card-info">
             <h3>Saffron Night Cream</h3>
             <p>Nourishing overnight skincare for glowing skin</p>
@@ -216,34 +218,51 @@
     <div class="products-grid">
       <a href="product-saffron.html" class="card product-card reveal reveal-delay-1" style="text-decoration:none">
         <div class="product-card-image">
-          <img src="images/saffron-night-cream.png" alt="Saffron Night Cream"/>
+          <img src="images/saffron-night-cream.jpg" alt="Saffron Night Cream"/>
         </div>
         <div class="product-card-body">
           <span class="product-card-tag">✨ Overnight Care</span>
           <h3 class="product-card-title">Saffron Night Cream</h3>
-          <p class="product-card-desc">A nourishing overnight cream enriched with Saffron, Aloe Vera, Almond Oil &amp; Vitamin E. Helps improve the appearance of dull, dry skin while you sleep.</p>
+          <p class="product-card-desc">A nourishing overnight cream enriched with Saffron, Kojic Acid, Niacinamide &amp; Aloe Vera. Helps improve the appearance of dull, dry, uneven-toned skin while you sleep.</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
             <span class="ingredient-chip">🌸 Saffron</span>
+            <span class="ingredient-chip">✨ Kojic Acid</span>
+            <span class="ingredient-chip">🧴 Niacinamide</span>
             <span class="ingredient-chip">🌿 Aloe Vera</span>
-            <span class="ingredient-chip">🌾 Rice Starch</span>
-            <span class="ingredient-chip">🥜 Almond Oil</span>
           </div>
           <span class="btn btn-primary" style="width:100%;justify-content:center">View Product Details →</span>
         </div>
       </a>
-      <a href="product-nila.html" class="card product-card reveal reveal-delay-2" style="text-decoration:none">
+      <a href="product-detan-soap.html" class="card product-card reveal reveal-delay-2" style="text-decoration:none">
         <div class="product-card-image">
-          <img src="images/moroccan-blue-nila-soap.png" alt="Moroccan Blue Nila Soap"/>
+          <img src="images/moroccan-de-tan-soap.jpg" alt="Moroccan De Tan Soap"/>
         </div>
         <div class="product-card-body">
           <span class="product-card-tag">💧 Daily Cleansing</span>
-          <h3 class="product-card-title">Moroccan Blue Nila Soap</h3>
+          <h3 class="product-card-title">Moroccan De Tan Soap</h3>
           <p class="product-card-desc">A traditional Moroccan skincare soap with Blue Indigo, Almond Oil &amp; Milk Powder. Gently cleanses while helping improve skin tone and texture.</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
             <span class="ingredient-chip">💙 Blue Indigo</span>
             <span class="ingredient-chip">🥛 Milk Powder</span>
             <span class="ingredient-chip">🥜 Almond Oil</span>
             <span class="ingredient-chip">💧 Glycerine</span>
+          </div>
+          <span class="btn btn-primary" style="width:100%;justify-content:center">View Product Details →</span>
+        </div>
+      </a>
+      <a href="product-facewash.html" class="card product-card reveal reveal-delay-3" style="text-decoration:none">
+        <div class="product-card-image">
+          <img src="images/moroccan-detan-facewash.jpg" alt="Moroccan De-Tan Face Wash"/>
+        </div>
+        <div class="product-card-body">
+          <span class="product-card-tag">💧 Daily Cleansing</span>
+          <h3 class="product-card-title">Moroccan De-Tan Face Wash</h3>
+          <p class="product-card-desc">A sulphate-free daily cleanser with Blue Indigo, Niacinamide &amp; Kojic Acid. Removes tan and brightens dull skin with every wash.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+            <span class="ingredient-chip">💙 Blue Indigo</span>
+            <span class="ingredient-chip">🧴 Niacinamide</span>
+            <span class="ingredient-chip">✨ Kojic Acid</span>
+            <span class="ingredient-chip">🌿 Aloe Vera</span>
           </div>
           <span class="btn btn-primary" style="width:100%;justify-content:center">View Product Details →</span>
         </div>
@@ -306,7 +325,7 @@
       <h2 class="section-title">Ready to Experience Natural Skincare?</h2>
       <p class="section-subtitle" style="margin:0 auto 16px">Contact us today to place your order or learn more about our products. Our team is here to help you.</p>
       <div class="cta-contact-info">
-        <div class="cta-contact-item">📞 <a href="tel:9356558115">9356558115</a></div>
+        <div class="cta-contact-item">📞 <a href="tel:9356658115">9356658115</a></div>
         <div class="cta-contact-item">✉️ <a href="mailto:rawdahnaturals@gmail.com">rawdahnaturals@gmail.com</a></div>
       </div>
       <a href="contact.html" class="btn btn-primary btn-lg">Contact Us Now</a>
@@ -319,9 +338,9 @@
   <div class="footer-inner">
     <div class="footer-grid">
       <div>
-        <div class="footer-logo-name">🌿 RAWDAH NATURALS</div>
+        <div class="footer-logo-name"><img class="footer-logo-icon" src="images/logo.jpg" alt="RAWDAH NATURALS logo"/> RAWDAH NATURALS</div>
         <p class="footer-tagline">Premium Herbal &amp; Natural Skincare Products made with carefully selected ingredients for healthier, glowing skin.</p>
-        <div class="footer-contact-item">📞 <a href="tel:9356558115">9356558115</a></div>
+        <div class="footer-contact-item">📞 <a href="tel:9356658115">9356658115</a></div>
         <div class="footer-contact-item" style="margin-top:8px">✉️ <a href="mailto:rawdahnaturals@gmail.com">rawdahnaturals@gmail.com</a></div>
       </div>
       <div>
@@ -337,7 +356,8 @@
         <div class="footer-col-title">Products</div>
         <div class="footer-links">
           <a href="product-saffron.html">Saffron Night Cream</a>
-          <a href="product-nila.html">Moroccan Blue Nila Soap</a>
+          <a href="product-detan-soap.html">Moroccan De Tan Soap</a>
+          <a href="product-facewash.html">Moroccan De-Tan Face Wash</a>
         </div>
       </div>
       <div>
@@ -353,7 +373,7 @@
 </footer>
 
 <!-- WhatsApp Float -->
-<a href="https://wa.me/919356558115" class="whatsapp-btn" target="_blank" rel="noopener" title="Chat on WhatsApp">💬</a>
+<a href="https://wa.me/919356658115" class="whatsapp-btn" target="_blank" rel="noopener" title="Chat on WhatsApp">💬</a>
 <button class="scroll-top" id="scrollTop" title="Scroll to top">↑</button>
 
 <script>
