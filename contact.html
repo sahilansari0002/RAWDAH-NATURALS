@@ -39,8 +39,6 @@
 .form-control::placeholder{color:var(--color-muted)}
 textarea.form-control{min-height:130px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.form-success{display:none;background:#d4eddf;border:1px solid rgba(26,122,74,.3);border-radius:12px;padding:16px 20px;color:#0d4a2e;font-size:15px;font-weight:600;margin-top:16px;text-align:center}
-.form-success.show{display:block}
 .map-section{margin-top:64px}
 .map-section iframe{width:100%;height:420px;border-radius:24px;border:none;box-shadow:var(--shadow-card)}
 @media(max-width:900px){
@@ -144,6 +142,10 @@ textarea.form-control{min-height:130px}
         <h3>Send Us a Message</h3>
         <p>Fill out the form below and we'll get back to you as soon as possible.</p>
         <form id="contactForm" novalidate>
+          <input type="hidden" name="access_key" value="385ea96a-2786-4adc-b650-e7d54286c9dd"/>
+          <input type="hidden" name="subject" value="New Enquiry — RAWDAH NATURALS Website"/>
+          <input type="hidden" name="from_name" value="RAWDAH NATURALS Website"/>
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off"/>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label" for="fname">First Name *</label>
@@ -166,9 +168,9 @@ textarea.form-control{min-height:130px}
             <label class="form-label" for="product">Product of Interest</label>
             <select class="form-control" id="product" name="product">
               <option value="">Select a product...</option>
-              <option value="saffron-cream">Saffron Night Cream</option>
-              <option value="detan-soap">Moroccan De Tan Soap</option>
-              <option value="detan-facewash">Moroccan De-Tan Face Wash</option>
+              <option value="saffron-cream">Saffron Night Cream — ₹349</option>
+              <option value="detan-soap">Moroccan De Tan Soap — ₹149</option>
+              <option value="detan-facewash">Moroccan De-Tan Face Wash — ₹249</option>
               <option value="multiple">Multiple Products</option>
               <option value="general">General Inquiry</option>
             </select>
@@ -178,7 +180,6 @@ textarea.form-control{min-height:130px}
             <textarea class="form-control" id="message" name="message" placeholder="Tell us about your inquiry or order details..." required></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center" id="submitBtn">Send Message ✉️</button>
-          <div class="form-success" id="formSuccess">✅ Thank you! Your message has been sent. We'll contact you shortly.</div>
         </form>
       </div>
     </div>
@@ -203,6 +204,25 @@ textarea.form-control{min-height:130px}
     </div>
   </div>
 </section>
+
+<!-- SUCCESS ANIMATION OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card" id="successCard">
+    <button class="success-close-x" id="successClose" aria-label="Close">✕</button>
+    <div class="success-check-wrap">
+      <div class="success-check-ring"></div>
+      <svg viewBox="0 0 90 90" width="96" height="96">
+        <circle class="success-check-circle" cx="45" cy="45" r="38"/>
+        <path class="success-check-mark" d="M28 46l12 12 24-26"/>
+      </svg>
+    </div>
+    <div class="success-title">Message Sent! 🌿</div>
+    <p class="success-text">Thank you for reaching out to RAWDAH NATURALS. Our team will get back to you shortly.</p>
+    <div class="success-actions">
+      <button class="btn btn-primary" id="successOkBtn" style="width:100%;justify-content:center">Great, Thanks!</button>
+    </div>
+  </div>
+</div>
 
 <footer class="footer">
   <div class="footer-inner">
@@ -243,21 +263,89 @@ document.getElementById('hamburger').addEventListener('click',()=>document.getEl
 const obs=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-// Form submission
-document.getElementById('contactForm').addEventListener('submit',function(e){
+// Form submission — powered by Web3Forms
+const contactForm=document.getElementById('contactForm');
+const submitBtn=document.getElementById('submitBtn');
+
+contactForm.addEventListener('submit', async function(e){
   e.preventDefault();
   const fname=document.getElementById('fname').value.trim();
   const phone=document.getElementById('phone').value.trim();
   const message=document.getElementById('message').value.trim();
   if(!fname||!phone||!message){alert('Please fill in all required fields.');return}
-  const btn=document.getElementById('submitBtn');
-  btn.textContent='Sending...';btn.disabled=true;
-  setTimeout(()=>{
-    document.getElementById('formSuccess').classList.add('show');
-    btn.textContent='Send Message ✉️';btn.disabled=false;
-    e.target.reset();
-    setTimeout(()=>document.getElementById('formSuccess').classList.remove('show'),6000);
-  },1200);
+
+  const originalText=submitBtn.textContent;
+  submitBtn.textContent='Sending...';
+  submitBtn.disabled=true;
+
+  try{
+    const formData=new FormData(contactForm);
+    const res=await fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Accept':'application/json'},
+      body:formData
+    });
+    const result=await res.json();
+    if(result.success){
+      contactForm.reset();
+      showSuccessAnimation();
+    }else{
+      alert('Something went wrong sending your message. Please try again or contact us directly by phone or WhatsApp.');
+    }
+  }catch(err){
+    alert('Network error — please check your connection and try again, or reach us directly by phone or WhatsApp.');
+  }finally{
+    submitBtn.textContent=originalText;
+    submitBtn.disabled=false;
+  }
+});
+
+// Success animation: green checkmark draw + falling leaves, matching site theme
+function showSuccessAnimation(){
+  const overlay=document.getElementById('successOverlay');
+  const card=document.getElementById('successCard');
+
+  // clear old leaves
+  card.querySelectorAll('.success-leaf').forEach(el=>el.remove());
+
+  const leafEmojis=['🌿','🍃','✨','💚','🌸'];
+  const leafCount=16;
+  for(let i=0;i<leafCount;i++){
+    const leaf=document.createElement('span');
+    leaf.className='success-leaf';
+    leaf.textContent=leafEmojis[Math.floor(Math.random()*leafEmojis.length)];
+    leaf.style.left=Math.random()*100+'%';
+    leaf.style.fontSize=(14+Math.random()*14)+'px';
+    leaf.style.setProperty('--drift',(Math.random()*80-40)+'px');
+    leaf.style.animationDuration=(2+Math.random()*1.6)+'s';
+    leaf.style.animationDelay=(Math.random()*0.9)+'s';
+    card.appendChild(leaf);
+  }
+
+  // restart CSS animations on repeat opens
+  const circle=card.querySelector('.success-check-circle');
+  const mark=card.querySelector('.success-check-mark');
+  [circle,mark,card.querySelector('.success-title'),card.querySelector('.success-text'),card.querySelector('.success-actions')].forEach(el=>{
+    if(!el)return;
+    el.style.animation='none';
+    void el.offsetWidth;
+    el.style.animation='';
+  });
+
+  overlay.classList.add('show');
+
+  clearTimeout(window._successAutoClose);
+  window._successAutoClose=setTimeout(()=>overlay.classList.remove('show'),6000);
+}
+
+function closeSuccessOverlay(){
+  document.getElementById('successOverlay').classList.remove('show');
+  clearTimeout(window._successAutoClose);
+}
+document.getElementById('successClose').addEventListener('click',closeSuccessOverlay);
+document.getElementById('successOkBtn').addEventListener('click',closeSuccessOverlay);
+document.getElementById('successOverlay').addEventListener('click',function(e){
+  if(e.target===this)closeSuccessOverlay();
 });
 </script>
 <script>

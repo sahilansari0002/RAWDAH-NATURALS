@@ -1064,3 +1064,42 @@ p {
   50% { width: 60%; }
   100% { width: 100%; }
 }
+
+/* ================= PRODUCT PRICING ================= */
+.price-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.price-old{font-size:15px;color:var(--color-muted);text-decoration:line-through;text-decoration-color:#d9534f;font-weight:500}
+.price-new{font-family:'Poppins',sans-serif;font-size:24px;font-weight:800;color:var(--color-primary-dark)}
+.price-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#d9534f,#e8756f);color:#fff;font-size:11px;font-weight:700;letter-spacing:.3px;padding:5px 11px;border-radius:999px;text-transform:uppercase;box-shadow:0 4px 12px rgba(217,83,79,.3)}
+
+.price-row-sm{margin-bottom:14px}
+.price-row-sm .price-new{font-size:19px}
+.price-row-sm .price-old{font-size:13px}
+.price-row-sm .price-badge{font-size:10px;padding:3px 9px}
+
+.price-tag-corner{position:absolute;top:16px;left:16px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:rgba(255,255,255,.95);backdrop-filter:blur(4px);border-radius:14px;padding:8px 14px;box-shadow:0 6px 20px rgba(26,122,74,.2)}
+.price-tag-corner .price-new{font-size:17px}
+.price-tag-corner .price-old{font-size:12px}
+.price-tag-corner .price-badge{position:absolute;top:-10px;right:-10px;font-size:10px;padding:3px 8px}
+
+/* ================= SUCCESS ANIMATION OVERLAY ================= */
+.success-overlay{position:fixed;inset:0;background:rgba(13,74,46,.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:9999;opacity:0;pointer-events:none;transition:opacity .35s ease;padding:20px}
+.success-overlay.show{opacity:1;pointer-events:auto}
+.success-card{position:relative;overflow:hidden;background:linear-gradient(160deg,#ffffff,#f4faf6);border-radius:28px;padding:52px 40px 40px;max-width:400px;width:100%;text-align:center;box-shadow:0 30px 90px rgba(13,74,46,.4);transform:scale(.75) translateY(40px);transition:transform .5s cubic-bezier(.34,1.56,.64,1);border:1px solid rgba(26,122,74,.12)}
+.success-overlay.show .success-card{transform:scale(1) translateY(0)}
+.success-close-x{position:absolute;top:16px;right:18px;background:none;border:none;font-size:20px;color:var(--color-muted);cursor:pointer;line-height:1;z-index:3}
+.success-check-wrap{width:96px;height:96px;margin:0 auto 22px;position:relative}
+.success-check-ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--color-primary-xlight) 0%,transparent 70%);animation:successPulse 1.6s ease-out infinite}
+@keyframes successPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+.success-check-circle{fill:none;stroke:var(--color-primary);stroke-width:4;stroke-dasharray:301;stroke-dashoffset:301;animation:successCircle .7s ease forwards .1s}
+.success-check-mark{fill:none;stroke:var(--color-primary);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:successCheck .45s ease forwards .75s}
+@keyframes successCircle{to{stroke-dashoffset:0}}
+@keyframes successCheck{to{stroke-dashoffset:0}}
+.success-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:23px;color:var(--color-heading);margin-bottom:10px;opacity:0;animation:successFadeUp .5s ease forwards 1s}
+.success-text{font-size:14px;color:var(--color-muted);line-height:1.65;margin-bottom:26px;opacity:0;animation:successFadeUp .5s ease forwards 1.15s}
+.success-actions{opacity:0;animation:successFadeUp .5s ease forwards 1.3s}
+@keyframes successFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.success-leaf{position:absolute;top:-30px;font-size:18px;pointer-events:none;animation:leafFall linear forwards;z-index:1}
+@keyframes leafFall{
+  0%{transform:translateY(-30px) translateX(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(420px) translateX(var(--drift,20px)) rotate(360deg);opacity:0}
+}
